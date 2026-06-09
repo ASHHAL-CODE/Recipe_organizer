@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Ami's Kitchen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif; min-height: 100vh;
+            background: #0f0f0f; color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px;
+        }
+        .auth-wrap { width: 100%; max-width: 420px; }
+        .brand { text-align: center; margin-bottom: 36px; }
+        .brand h1 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #fff; }
+        .brand-line { width: 50px; height: 2px; background: #e9a84c; margin: 12px auto; }
+        .brand p { font-size: 0.75rem; color: rgba(255,255,255,0.4); letter-spacing: 3px; text-transform: uppercase; }
+
+        .glass-card {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px; padding: 36px; backdrop-filter: blur(12px);
+        }
+        .card-title { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: #e9a84c; margin-bottom: 24px; font-weight: 500; }
+
+        .flash-msg { padding: 11px 16px; border-radius: 10px; margin-bottom: 18px; font-size: 0.82rem; }
+        .flash-success { background: rgba(40,167,69,0.15); border: 1px solid rgba(40,167,69,0.3); color: #6fcf97; }
+        .flash-info    { background: rgba(23,162,184,0.15); border: 1px solid rgba(23,162,184,0.3); color: #56ccf2; }
+        .flash-error   { background: rgba(220,53,69,0.15);  border: 1px solid rgba(220,53,69,0.3);  color: #ff6b6b; }
+
+        .form-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+        .form-control {
+            background: rgba(255,255,255,0.07) !important; border: 1px solid rgba(255,255,255,0.15) !important;
+            border-radius: 10px !important; color: #fff !important;
+            font-family: 'Poppins', sans-serif; font-size: 0.88rem; padding: 11px 14px;
+        }
+        .form-control:focus { border-color: #e9a84c !important; box-shadow: 0 0 0 3px rgba(233,168,76,0.15) !important; background: rgba(255,255,255,0.1) !important; }
+        .form-control::placeholder { color: rgba(255,255,255,0.3) !important; }
+
+        .btn-gold {
+            width: 100%; background: linear-gradient(135deg, #e9a84c, #c97d1e);
+            color: #fff; border: none; border-radius: 50px;
+            padding: 12px; font-size: 0.88rem; font-weight: 600;
+            letter-spacing: 1px; text-transform: uppercase;
+            transition: all 0.3s; font-family: 'Poppins', sans-serif; cursor: pointer; margin-top: 6px;
+        }
+        .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(233,168,76,0.35); color: #fff; }
+
+        .switch-link { text-align: center; margin-top: 20px; font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+        .switch-link a { color: #e9a84c; text-decoration: none; font-weight: 500; }
+        .switch-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="auth-wrap">
+    <div class="brand">
+        <h1>🍳 Ami's Kitchen</h1>
+        <div class="brand-line"></div>
+        <p>Your Personal Recipe Organizer</p>
+    </div>
+    <div class="glass-card">
+        <div class="card-title">✦ Welcome Back</div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}
+        <div class="flash-msg flash-{{ category }}">{{ message }}</div>
+        {% endfor %}{% endif %}{% endwith %}
+
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input name="username" type="text" class="form-control" placeholder="Enter your username" required autofocus>
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+                <input name="password" type="password" class="form-control" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn-gold">Login</button>
+        </form>
+        <div class="switch-link">
+            Don't have an account? <a href="/register">Register here</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

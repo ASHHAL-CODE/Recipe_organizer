@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Recipes Online - Ami's Kitchen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; min-height: 100vh; background: #0f0f0f; color: #fff; }
+
+        .hero {
+            position: relative; height: 200px;
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; text-align: center;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1920&q=80') center/cover no-repeat;
+            filter: brightness(0.35);
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #fff; }
+        .hero-line { width: 50px; height: 2px; background: #e9a84c; margin: 10px auto; }
+        .hero p { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 3px; text-transform: uppercase; }
+
+        .main-wrap { max-width: 1000px; margin: 0 auto; padding: 40px 20px 60px; }
+
+        /* SEARCH BAR */
+        .search-hero {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 36px;
+        }
+        .search-hero-title {
+            font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+            color: #e9a84c; margin-bottom: 16px; font-weight: 500;
+        }
+        .search-row { display: flex; gap: 10px; }
+        .search-row .form-control {
+            flex: 1;
+            background: rgba(255,255,255,0.07) !important;
+            border: 1px solid rgba(255,255,255,0.15) !important;
+            border-radius: 10px !important;
+            color: #fff !important;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            padding: 12px 16px;
+        }
+        .search-row .form-control:focus {
+            border-color: #e9a84c !important;
+            box-shadow: 0 0 0 3px rgba(233,168,76,0.15) !important;
+            background: rgba(255,255,255,0.1) !important;
+        }
+        .search-row .form-control::placeholder { color: rgba(255,255,255,0.3) !important; }
+        .btn-search {
+            background: linear-gradient(135deg, #e9a84c, #c97d1e);
+            color: #fff; border: none; border-radius: 10px;
+            padding: 12px 28px; font-size: 0.85rem; font-weight: 600;
+            font-family: 'Poppins', sans-serif; white-space: nowrap;
+            transition: all 0.3s; cursor: pointer;
+        }
+        .btn-search:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(233,168,76,0.35); }
+
+        /* SECTION LABEL */
+        .section-title {
+            font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+            color: #e9a84c; margin-bottom: 20px; font-weight: 500;
+        }
+        .count-badge {
+            background: rgba(233,168,76,0.2); border: 1px solid rgba(233,168,76,0.3);
+            color: #e9a84c; font-size: 0.7rem; padding: 2px 10px;
+            border-radius: 50px; margin-left: 10px; vertical-align: middle;
+        }
+
+        /* MEAL CARDS */
+        .meals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
+        .meal-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; overflow: hidden;
+            transition: transform 0.25s, border-color 0.25s;
+            display: flex; flex-direction: column;
+        }
+        .meal-card:hover { transform: translateY(-4px); border-color: rgba(233,168,76,0.4); }
+        .meal-card img { width: 100%; height: 180px; object-fit: cover; }
+        .meal-card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+        .meal-name { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+        .meal-meta { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .meal-tag {
+            font-size: 0.7rem; padding: 3px 10px; border-radius: 50px;
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+            color: rgba(255,255,255,0.6);
+        }
+        .meal-ingredients {
+            font-size: 0.78rem; color: rgba(255,255,255,0.5);
+            line-height: 1.7; margin-bottom: 14px; flex: 1;
+        }
+        .meal-ingredients strong { color: rgba(255,255,255,0.8); display: block; margin-bottom: 4px; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* DETAIL PANEL (collapsible) */
+        .instructions-toggle {
+            font-size: 0.75rem; color: #e9a84c; background: none; border: none;
+            padding: 0; cursor: pointer; font-family: 'Poppins', sans-serif;
+            margin-bottom: 14px; text-decoration: underline; text-underline-offset: 3px;
+        }
+        .instructions-text {
+            font-size: 0.78rem; color: rgba(255,255,255,0.5);
+            line-height: 1.8; margin-bottom: 14px;
+            display: none; white-space: pre-line;
+            max-height: 200px; overflow-y: auto;
+        }
+        .instructions-text.open { display: block; }
+
+        /* ACTIONS */
+        .meal-actions { display: flex; gap: 8px; margin-top: auto; }
+        .btn-save {
+            flex: 1; background: rgba(233,168,76,0.15);
+            border: 1px solid rgba(233,168,76,0.35);
+            color: #e9a84c; border-radius: 8px; padding: 9px;
+            font-size: 0.8rem; font-weight: 600; font-family: 'Poppins', sans-serif;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .btn-save:hover { background: rgba(233,168,76,0.3); }
+        .btn-yt {
+            background: rgba(255,0,0,0.12); border: 1px solid rgba(255,0,0,0.25);
+            color: #ff6b6b; border-radius: 8px; padding: 9px 14px;
+            font-size: 0.8rem; text-decoration: none; text-align: center;
+            transition: all 0.2s; white-space: nowrap;
+        }
+        .btn-yt:hover { background: rgba(255,0,0,0.25); color: #ff6b6b; }
+
+        /* STATES */
+        .empty-state { text-align: center; padding: 60px 20px; color: rgba(255,255,255,0.3); }
+        .empty-state .icon { font-size: 3.5rem; margin-bottom: 14px; }
+        .empty-state p { font-size: 0.9rem; }
+        .prompt-state { text-align: center; padding: 60px 20px; }
+        .prompt-state .icon { font-size: 4rem; margin-bottom: 16px; }
+        .prompt-state p { font-size: 0.95rem; color: rgba(255,255,255,0.45); }
+
+        /* ERROR */
+        .error-box {
+            background: rgba(220,53,69,0.1); border: 1px solid rgba(220,53,69,0.3);
+            border-radius: 12px; padding: 16px 20px; color: #ff6b6b;
+            font-size: 0.85rem; margin-bottom: 24px;
+        }
+
+        /* NAV */
+        .top-nav {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 28px;
+        }
+        .btn-back {
+            background: transparent; border: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.6); border-radius: 50px;
+            padding: 8px 20px; font-size: 0.82rem;
+            text-decoration: none; font-family: 'Poppins', sans-serif;
+            transition: all 0.2s;
+        }
+        .btn-back:hover { background: rgba(255,255,255,0.08); color: #fff; }
+
+        footer { text-align: center; padding: 20px; color: rgba(255,255,255,0.2); font-size: 0.75rem; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <h1>🍳 Ami's Kitchen</h1>
+        <div class="hero-line"></div>
+        <p>Discover Recipes Online</p>
+    </div>
+</div>
+
+<div class="main-wrap">
+
+    <div class="top-nav">
+        <a href="/" class="btn-back">← My Kitchen</a>
+    </div>
+
+    <!-- SEARCH BOX -->
+    <div class="search-hero">
+        <div class="search-hero-title">✦ Search Any Recipe</div>
+        <form method="GET" action="/search-online">
+            <div class="search-row">
+                <input name="q" type="text" class="form-control"
+                    placeholder="e.g. Chicken Karahi, Biryani, Pasta..."
+                    value="{{ query }}" autofocus>
+                <button type="submit" class="btn-search">🔍 Search</button>
+            </div>
+        </form>
+    </div>
+
+    {% if error %}
+    <div class="error-box">⚠️ {{ error }}</div>
+    {% endif %}
+
+    {% if query and not error %}
+        {% if meals %}
+        <div class="section-title">
+            ✦ Results for "{{ query }}"
+            <span class="count-badge">{{ meals|length }}</span>
+        </div>
+        <div class="meals-grid">
+            {% for meal in meals %}
+            <div class="meal-card">
+                {% if meal.image %}
+                <img src="{{ meal.image }}" alt="{{ meal.name }}">
+                {% endif %}
+                <div class="meal-card-body">
+                    <div class="meal-name">{{ meal.name }}</div>
+                    <div class="meal-meta">
+                        {% if meal.category %}<span class="meal-tag">{{ meal.category }}</span>{% endif %}
+                        {% if meal.area %}<span class="meal-tag">{{ meal.area }}</span>{% endif %}
+                    </div>
+
+                    {% if meal.ingredients %}
+                    <div class="meal-ingredients">
+                        <strong>Ingredients</strong>
+                        {{ meal.ingredients[:8] | join(' · ') }}{% if meal.ingredients|length > 8 %} · <em>+{{ meal.ingredients|length - 8 }} more</em>{% endif %}
+                    </div>
+                    {% endif %}
+
+                    {% if meal.instructions %}
+                    <button class="instructions-toggle" onclick="toggleInstructions(this)">▸ Show Instructions</button>
+                    <div class="instructions-text">{{ meal.instructions }}</div>
+                    {% endif %}
+
+                    <div class="meal-actions">
+                        <!-- Save to My Kitchen -->
+                        <form method="POST" action="/save-online" style="flex:1; display:flex;">
+                            <input type="hidden" name="recipe_name" value="{{ meal.name }}">
+                            <input type="hidden" name="recipe_picture" value="{{ meal.image }}">
+                            <input type="hidden" name="recipe_text" value="{% if meal.area %}Cuisine: {{ meal.area }}{% endif %}{% if meal.category %} | Category: {{ meal.category }}{% endif %}
+
+Ingredients:
+{{ meal.ingredients | join(', ') }}
+
+Instructions:
+{{ meal.instructions }}">
+                            <button type="submit" class="btn-save" style="width:100%;">💾 Save to My Kitchen</button>
+                        </form>
+                        {% if meal.youtube %}
+                        <a href="{{ meal.youtube }}" target="_blank" class="btn-yt">▶ YT</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="icon">🍽️</div>
+            <p>No recipes found for "<strong>{{ query }}</strong>".<br>Try a different name or spelling.</p>
+        </div>
+        {% endif %}
+    {% elif not error %}
+    <div class="prompt-state">
+        <div class="icon">🌍</div>
+        <p>Search any dish above and get real recipes<br>powered by TheMealDB — completely free.</p>
+    </div>
+    {% endif %}
+
+</div>
+
+<footer>© 2024 Ami's Kitchen &nbsp;·&nbsp; Recipes from TheMealDB</footer>
+
+<script>
+function toggleInstructions(btn) {
+    const box = btn.nextElementSibling;
+    box.classList.toggle('open');
+    btn.textContent = box.classList.contains('open') ? '▾ Hide Instructions' : '▸ Show Instructions';
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
